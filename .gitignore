@@ -1,0 +1,14 @@
+node_modules/
+.env
+.env.*
+!.env.example
+.DS_Store
+coverage/
+.private/
+*.log
+*.local
+.wrangler/
+.openai/
+dist/
+.vscode/
+.idea/
