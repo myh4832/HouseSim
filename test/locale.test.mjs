@@ -28,3 +28,8 @@ test('English catalog names keep variants, SKUs and outer dimensions',async()=>{
   assert.deepEqual([bed.w,bed.d],[105,209])
   assert.match(bed.name,/90x200/)
 })
+
+test('placement feedback remains in English with metric area and headroom',()=>{
+  assert.equal(localize('배치 가능 · 바닥 0.53㎡ · 천장까지 약 164.3cm'),'Fits · Footprint 0.53 m² · Headroom ≈ 164.3 cm')
+  assert.equal(localize('배치 가능 · 바닥 2.19㎡ · 천장까지 약 139.3cm'),'Fits · Footprint 2.19 m² · Headroom ≈ 139.3 cm')
+})

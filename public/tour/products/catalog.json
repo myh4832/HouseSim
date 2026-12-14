@@ -11,7 +11,8 @@
   "sku": "803.542.76",
   "url": "https://www.ikea.com/kr/ko/p/micke-desk-white-80354276/",
   "ref": "micke",
-  "thumb": "/tour/products/micke.jpg"
+  "thumb": "/tour/products/micke.jpg",
+  "preview": "/tour/products/view-micke.webp"
  },
  {
   "name": "MALM 말름 높은침대프레임 - 화이트스테인 참나무 무늬목/뢴세트 90x200 cm",
@@ -25,7 +26,8 @@
   "sku": "291.572.98",
   "url": "https://www.ikea.com/kr/ko/p/malm-bed-frame-high-white-stained-oak-veneer-loenset-s29157298/",
   "ref": "malmoak",
-  "thumb": "/tour/products/malmoak.jpg"
+  "thumb": "/tour/products/malmoak.jpg",
+  "preview": "/tour/products/view-malmoak.webp"
  },
  {
   "name": "ALEX 알렉스 서랍유닛 - 다크그레이 36x70 cm",
@@ -39,7 +41,8 @@
   "sku": "105.888.96",
   "url": "https://www.ikea.com/kr/ko/p/alex-drawer-unit-dark-grey-10588896/",
   "ref": "alexg",
-  "thumb": "/tour/products/alexg.jpg"
+  "thumb": "/tour/products/alexg.jpg",
+  "preview": "/tour/products/view-alexg.webp"
  },
  {
   "name": "KLIPPAN 클리판 2인용소파 - 비슬레 그레이",
@@ -52,7 +55,8 @@
   "unit": "cm",
   "sku": "490.106.15",
   "url": "https://www.ikea.com/kr/ko/p/klippan-2-seat-sofa-vissle-grey-s49010615/",
-  "ref": "klippan"
+  "ref": "klippan",
+  "preview": "/tour/products/view-klippan.webp"
  },
  {
   "name": "TARVA 타르바 침대프레임 - 소나무 90x200 cm",
@@ -65,7 +69,8 @@
   "unit": "cm",
   "sku": "203.544.63",
   "url": "https://www.ikea.com/kr/ko/p/tarva-bed-frame-pine-20354463/",
-  "ref": "tarva"
+  "ref": "tarva",
+  "preview": "/tour/products/view-tarva.webp"
  },
  {
   "name": "KALLAX 칼락스 선반유닛 - 화이트 77x147 cm",
@@ -78,7 +83,8 @@
   "unit": "cm",
   "sku": "203.518.84",
   "url": "https://www.ikea.com/kr/ko/p/kallax-shelving-unit-white-20351884/",
-  "ref": "kallax"
+  "ref": "kallax",
+  "preview": "/tour/products/view-kallax.webp"
  },
  {
   "name": "MARKUS 마르쿠스 사무용의자 - 비슬레 다크그레이 중",
@@ -91,7 +97,8 @@
   "unit": "cm",
   "sku": "502.611.51",
   "url": "https://www.ikea.com/kr/ko/p/markus-office-chair-vissle-dark-grey-50261151/",
-  "ref": "markus"
+  "ref": "markus",
+  "preview": "/tour/products/view-markus.webp"
  },
  {
   "name": "LAGKAPTEN 락캅텐 / ALEX 알렉스 책상 - 화이트 120x60 cm",
@@ -104,7 +111,8 @@
   "unit": "cm",
   "sku": "094.168.20",
   "url": "https://www.ikea.com/kr/ko/p/lagkapten-alex-desk-white-s09416820/",
-  "ref": "lag"
+  "ref": "lag",
+  "preview": "/tour/products/view-lag.webp"
  },
  {
   "name": "MALM 말름 2칸 서랍장 - 화이트 40x55 cm",
@@ -117,7 +125,8 @@
   "unit": "cm",
   "sku": "103.546.42",
   "url": "https://www.ikea.com/kr/ko/p/malm-chest-of-2-drawers-white-10354642/",
-  "ref": "malmd"
+  "ref": "malmd",
+  "preview": "/tour/products/view-malmd.webp"
  },
  {
   "name": "BILLY 빌리 책장 - 화이트 80x28x202 cm",
@@ -130,7 +139,8 @@
   "unit": "cm",
   "sku": "005.220.47",
   "url": "https://www.ikea.com/kr/ko/p/billy-bookcase-white-00522047/",
-  "ref": "billy"
+  "ref": "billy",
+  "preview": "/tour/products/view-billy.webp"
  },
  {
   "name": "LACK 라크 보조테이블 - 화이트 55x55 cm",
@@ -143,7 +153,8 @@
   "unit": "cm",
   "sku": "104.499.09",
   "url": "https://www.ikea.com/kr/ko/p/lack-side-table-white-10449909/",
-  "ref": "lack"
+  "ref": "lack",
+  "preview": "/tour/products/view-lack.webp"
  },
  {
   "name": "BRIMNES 브림네스 옷장+도어2 - 화이트 78x50x190 cm",
@@ -156,7 +167,8 @@
   "unit": "cm",
   "sku": "204.004.79",
   "url": "https://www.ikea.com/kr/ko/p/brimnes-wardrobe-with-2-doors-white-20400479/",
-  "ref": "brimnes"
+  "ref": "brimnes",
+  "preview": "/tour/products/view-brimnes.webp"
  },
  {
   "name": "MALM 말름 높은침대프레임 - 화이트/루뢰위 90x200 cm",
@@ -169,7 +181,8 @@
   "unit": "cm",
   "sku": "990.095.63",
   "url": "https://www.ikea.com/kr/ko/p/malm-bed-frame-high-white-luroey-s99009563/",
-  "ref": "malm"
+  "ref": "malm",
+  "preview": "/tour/products/view-malm.webp"
  },
  {
   "name": "MICKE 미케 책상 - 화이트 73x50 cm",
@@ -182,7 +195,8 @@
   "unit": "cm",
   "sku": "803.542.81",
   "url": "https://www.ikea.com/kr/ko/p/micke-desk-white-80354281/",
-  "ref": "mickes"
+  "ref": "mickes",
+  "preview": "/tour/products/view-mickes.webp"
  },
  {
   "name": "ALEX 알렉스 서랍유닛 - 화이트 36x70 cm",
@@ -195,7 +209,8 @@
   "unit": "cm",
   "sku": "404.735.49",
   "url": "https://www.ikea.com/kr/ko/p/alex-drawer-unit-white-40473549/",
-  "ref": "alex"
+  "ref": "alex",
+  "preview": "/tour/products/view-alex.webp"
  },
  {
   "name": "UTESPELARE 우테스펠라레 게이밍 책상 - 블랙 160x80 cm",
@@ -208,7 +223,8 @@
   "unit": "cm",
   "sku": "405.003.50",
   "url": "https://www.ikea.com/kr/ko/p/utespelare-gaming-desk-black-40500350/",
-  "ref": "u"
+  "ref": "u",
+  "preview": "/tour/products/view-u.webp"
  },
  {
   "name": "BILLY 빌리 책장 - 화이트 80x28x106 cm",
@@ -221,7 +237,8 @@
   "unit": "cm",
   "sku": "705.220.44",
   "url": "https://www.ikea.com/kr/ko/p/billy-bookcase-white-70522044/",
-  "ref": "billys"
+  "ref": "billys",
+  "preview": "/tour/products/view-billys.webp"
  },
  {
   "name": "ALEX 알렉스, 책상, 화이트, 100x48 cm",

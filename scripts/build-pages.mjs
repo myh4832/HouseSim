@@ -9,6 +9,7 @@ if(!/^(\/[A-Za-z0-9_.-]+)?$/.test(slug)||/\.{2}/.test(slug))throw Error('Invalid
 const dist=path.join(root,'dist')
 await mkdir(dist,{recursive:true})
 const base='https://myh4832.github.io/HouseSim/'
+const version=JSON.parse(await readFile(path.join(root,'package.json'),'utf8')).version
 async function build(dir){
   const src=path.join(root,'public',dir)
   const dst=path.join(dist,dir)
@@ -21,6 +22,9 @@ async function build(dir){
     let s=await readFile(from,'utf8')
     if(dir.startsWith('tour')){
       s=s.replace(/(["'])\/(tour\/|favicon\.svg)/g,'$1'+slug+'/$2')
+      // Refresh the product UI together for returning visitors with cached modules.
+      if(['view.html','app.mjs','shop.mjs','editor.mjs','library.mjs','review.mjs','sun.mjs'].includes(file.name))
+        s=s.replace(/(\/(?:app\.mjs|v2\.css|shop\.mjs|locale\.mjs|products\/catalog\.json))(?=['"])/g,'$1?v='+version)
       if(file.name==='view.html'){
         s=s.replace('<html lang="en">','<html lang="en" data-demo>')
           .replace('<title>', '<meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><title>')

@@ -12,6 +12,29 @@ const kindLabel={single:'침대',desk:'책상',drawer:'서랍장',chair:'의자'
 const cats=['전체','침대','책상','의자','소파','수납','테이블','내 제품']
 const compact=s=>s.toLowerCase().replace(/[\s.,/-]/g,'')
 const cmIds=['pw','pd','ph'],keys=['w','d','h']
+// Missing catalog photos get a category symbol, distinct from a product rendering.
+const symbols={
+ single:'M5 37V11h3v13h35v13M5 31h38M11 24v-6h10v6M23 24v-5h17l3 5',
+ desk:'M4 18h40v4H4zM7 22v17m34-17v17M28 22v15h13M28 29h13M33 25h3M33 33h3',
+ drawer:'M11 7h26v33H11zM11 18h26M11 29h26M21 12h6M21 23h6M21 34h6M14 40v2m20-2v2',
+ sofa:'M9 23v-7q0-5 5-5h20q5 0 5 5v7M9 37v3m30-3v3M11 26h26M24 11v15M5 37V24q0-3 3-3t3 3v7h26v-7q0-3 3-3t3 3v13z',
+ chair:'M16 9q0-3 4-3h8q4 0 4 3l-2 15H18zM13 29q0-2 2-2h18q2 0 2 2v3H13zM24 32v7M15 42l9-3 9 3M10 20h4v6m24-6h-4v6',
+ shelf:'M10 5h28v38H10zM10 17h28M10 30h28M15 10v7M19 9v8M23 10l3 7M27 30v-8h7v8M14 38h10',
+ closet:'M10 5h28v38H10zM24 5v38M20 21v6M28 21v6',
+ table:'M5 17h38v5H5zM8 22v16h3V22m26 0v16h3V22',
+ side:'M12 13h24v16H12zM12 29v10m24-10v10M22 21h4',
+ object:'M24 5 42 15v18L24 43 6 33V15zM6 15l18 10 18-10M24 25v18'
+}
+function symbol(pic,kind){
+ const ns='http://www.w3.org/2000/svg'
+ const svg=document.createElementNS(ns,'svg'),path=document.createElementNS(ns,'path')
+ svg.setAttribute('viewBox','0 0 48 48');svg.setAttribute('aria-hidden','true')
+ path.setAttribute('d',Object.hasOwn(symbols,kind)?symbols[kind]:symbols.object)
+ path.setAttribute('stroke','currentColor');path.setAttribute('fill','none')
+ svg.append(path);pic.replaceChildren(svg)
+}
+
+
 const layout='<section id="shopTop"><div><b>실제 제품 찾기</b><small id="subtitle"></small></div><button id="closeShop" aria-label="제품 창 닫기">×</button></section>'+
  '<div id="shopBody"><section id="resultsSide"><form id="searchForm"><input type="search" id="pfind" aria-label="제품명 또는 상품 주소" placeholder="제품명, 품번 또는 상품 주소"><button class="primary" id="find">검색</button></form>'+
  '<div id="categoryStrip"></div><div id="shopRow"><span id="found"></span><button id="sampleP">3D 예시</button><button id="searchHan">한샘몰 검색</button></div><div id="cards"></div>'+
@@ -74,8 +97,14 @@ function viewer(){
 }
 export function shop({home,items,place,toast}){
  const modal=document.createElement('dialog');modal.id='shop';modal.innerHTML=layout;document.body.append(modal)
- const status=(s,e=false)=>{$('pStatus').textContent=s;$('pStatus').classList.toggle('bad',e)}
+ const status=(s,e=false)=>{$('pStatus').textContent=localize(s);$('pStatus').classList.toggle('bad',e)}
  const find=$('pfind')
+ const cardFor=new WeakMap()
+ let currentProduct
+ function markProduct(p){
+   currentProduct=p
+   for(const b of $('cards').querySelectorAll('.cardP'))b.setAttribute('aria-pressed',cardFor.get(b)===p)
+ }
  let catalog=[],shown=[],category='전체',sel={},version=0,currentUnit=1,thumbView,activeModel,trial,ready=false,timer,batch=18
  const example={name:'Sheen Chair · 벨벳 의자',kind:'chair',brand:'Wayfair · 3D 예시',url:'https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/SheenChair',glb:'/tour/products/example.glb',example:true}
  function photo(url){
@@ -89,7 +118,15 @@ export function shop({home,items,place,toast}){
  }
  function inputDims(){for(let i=0;i<3;i++)sel[keys[i]]=Math.round((+$(cmIds[i]).value||0)*currentUnit*100)/100}
  function nameLabel(){
-   $('pname').textContent=sel.name||'직접 추가하는 제품';$('sourceP').hidden=!webLink(sel.url);$('sourceP').href=webLink(sel.url)
+   $('pname').textContent=sel.name||'직접 추가하는 제품'
+   const source=$('sourceP'),url=webLink(sel.url)
+   if(source.getAttribute('href')!==url){
+     const link=source.cloneNode(true)
+     if(url)link.href=url
+     else link.removeAttribute('href')
+     link.hidden=!url
+     source.replaceWith(link)
+   }
    $('quality').textContent=sel.mode==='glb'?(sel.example?'GLB · 샘플':'GLB · 원본 형상'):sel.mode==='photo'?(sel.side?'사진 2장 · 윤곽 추정':'정면 · 윤곽 추정'):sel.ref?'상품 치수 · 외형 재구성':'치수 · 외형 추정'
    $('productNotes').textContent=[sel.brand,sel.sku,sel.note].filter(Boolean).join(' · ')
    $('showImage').hidden=!(sel.thumb||sel.image||sel.front);$('storePhoto').hidden=!(sel.thumb||sel.image)
@@ -148,6 +185,7 @@ export function shop({home,items,place,toast}){
    await update(false)
  }
  async function select(p,fetchPage=true){
+  markProduct(p)
   clearTimeout(timer)
   const v=++version;modal.classList.add('selected');$('modelSide').scrollTop=0;activeModel=null;thumbView?.(null);lockUI()
   choose(p);photo(p.thumb||p.image||p.front)
@@ -182,21 +220,33 @@ export function shop({home,items,place,toast}){
  function cards(reset=true){
    if(reset){$('cards').replaceChildren();$('cards').scrollTop=0;batch=18}
    for(const p of shown.slice(reset?0:batch-18,batch)){
-    const b=document.createElement('button');b.className='cardP';b.setAttribute('aria-label',productTitle(p))
-    const url=p.thumb||p.image||p.front
+    const b=document.createElement('button');b.className='cardP'
+    cardFor.set(b,p);b.setAttribute('aria-pressed',p===currentProduct)
+    const url=p.preview||p.thumb||p.image||p.front
     const pic=document.createElement('span');pic.className='picP'
     const img=new Image();img.alt='';img.loading='lazy';img.decoding='async'
     if(url){
      img.src=url.startsWith('https://www.ikea.com/')?url.split('?')[0]+'?f=xs':url
-     img.onerror=()=>{if(!img.dataset.tried&&url.startsWith('https:')){img.dataset.tried='1';img.src=pictureSrc(url)}else pic.textContent=kindLabel[p.kind]||'제품'}
+     img.onerror=()=>{
+       const backup=p.thumb&&p.thumb!==url?p.thumb:url.startsWith('https:')?pictureSrc(url):''
+       if(backup&&!img.dataset.tried){img.dataset.tried='1';img.src=backup}
+       else symbol(pic,p.kind)
+     }
      pic.append(img)
-    }else pic.textContent=p.mode==='glb'?'3D · GLB':kindLabel[p.kind]||'제품'
+    }else symbol(pic,p.kind)
     b.append(pic);const label=document.createElement('b');label.textContent=productTitle(p)
     const info=document.createElement('small');info.textContent=p.w&&p.h&&p.d?dims(p):(p.brand||'IKEA')+' · '+(kindLabel[p.kind]||p.category||'가구')
+    b.title=label.textContent+' · '+localize(info.textContent)
     b.append(label,info);b.onclick=()=>select(p);$('cards').append(b)
    }
    if(shown.length>batch){let more=document.createElement('button');more.id='moreCards';more.textContent='다음 제품 보기';more.onclick=()=>{more.remove();batch+=18;cards(false)};$('cards').append(more)}
-   if(!shown.length)$('cards').innerHTML='<p class="emptyP">일치하는 제품이 없어요. 한샘몰 검색, 상품 링크 또는 직접 입력을 이용해 보세요.</p>'
+   if(!shown.length){
+    const empty=document.createElement('p');empty.className='emptyP'
+    empty.textContent=document.documentElement.hasAttribute('data-demo')?
+      (document.documentElement.lang==='ko'?'검색 결과가 없어요. 제품명이나 품번을 확인하거나 치수를 직접 입력하세요.':'No matches. Try another name or SKU, or enter dimensions below.'):
+      localize('일치하는 제품이 없어요. 한샘몰 검색, 상품 링크 또는 직접 입력을 이용해 보세요.')
+    $('cards').append(empty)
+   }
  }
  function filter(){
   let q=find.value.trim(),terms=q.toLowerCase().split(/\s+/).map(compact)

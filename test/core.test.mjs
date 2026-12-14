@@ -76,3 +76,16 @@ test('room shortcuts have no auto-walk, auto-FOV or camera bob',async()=>{
   assert.match(src,/relocate\(\{\.\.\.p,\.\.\.nav\.station\(p\)/)
   assert.doesNotMatch(src,/routeList|moveSpeed|turnTo|sceneFov|view\.animate|Math\.sin\(bob\)/)
 })
+
+test('every sized catalog product has a local card render and a matching product link',async()=>{
+  const list=await(await req('/tour/products/catalog.json')).json()
+  const sized=list.filter(p=>p.w&&p.h&&p.d)
+  assert.equal(sized.length,17)
+  assert.equal(new Set(sized.map(p=>p.preview)).size,sized.length)
+  for(const p of sized){
+    const response=await req(p.preview)
+    assert.equal(response.status,200,p.sku)
+    assert.equal(response.headers.get('content-type'),'image/webp')
+    assert.ok(p.url.includes(p.sku.replaceAll('.','')),p.sku)
+  }
+})

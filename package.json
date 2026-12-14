@@ -1,6 +1,6 @@
 {
   "name": "housesim",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Move in before you sign. A 3D apartment planner for testing furniture clearances, layouts and daylight.",
   "type": "module",
   "private": true,

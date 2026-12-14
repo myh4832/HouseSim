@@ -545,6 +545,10 @@ function phrase(s){
   if(Object.hasOwn(strings,s))return strings[s]
   if(!hangul.test(s))return s.replaceAll('㎡',' m²')
   let m
+  if((m=s.match(/^(.*?)배치 가능 · 바닥 ([\d.]+)㎡ · 천장까지 약 ([\d.]+)cm$/))){
+    const note=m[1].trim()
+    return (note?phrase(note)+' ':'')+'Fits · Footprint '+m[2]+' m² · Headroom ≈ '+m[3]+' cm'
+  }
   if((m=s.match(/^매물상 (.+?) 기준 ([가-힣]+향)(.*)$/)))return (m[1]==='거실'?'Living room':text(m[1]))+' faces '+text(m[2]).toLowerCase()+(m[3]?' '+phrase(m[3]):'')
   if((m=s.match(/^태양 고도 (.+?)° · 방위각 (.+?)° \((.+?)\)$/)))return 'Elevation '+m[1]+'° · Azimuth '+m[2]+'° ('+text(m[3])+')'
   if((m=s.match(/^(.+?)으로 햇빛이 들어와요$/)))return 'Direct light through the '+text(m[1]).toLowerCase()
