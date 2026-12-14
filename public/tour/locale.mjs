@@ -1,6 +1,8 @@
 // Listing labels, parser keys and saved structures keep their original values.
 // Translate display text only. English is the default on a fresh origin.
 const strings = {
+  "치수 확인": "Fit check",
+  "가구를 선택해 네 방향의 여유 폭을 확인하고, 줄자로 두 점 사이를 재거나 실측 폭과 비교하고, PNG로 저장하세요.": "Select furniture to inspect gaps on all four sides. Tap two points with the tape measure, check a measured gap or save the plan as a PNG.",
   "HouseSim · 3D 투어와 가구 배치": "HouseSim · 3D tours and furniture layouts",
   "실내 3D 공간. 드래그해 시선을 돌리고 바닥을 눌러 이동합니다.": "3D tour. Drag to look around and click the floor to move.",
   "실제 매물 사진": "Listing photos",

@@ -12,6 +12,7 @@ const routes=new Map([
   ['GET /api/image',photo],['GET /api/product-image',productPhoto]
 ])
 const types=new Map(Object.entries({
+  '.webp':'image/webp','.ttf':'font/ttf','.mp4':'video/mp4','.vtt':'text/vtt; charset=utf-8',
   '.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8',
   '.mjs':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8',
   '.svg':'image/svg+xml','.png':'image/png','.jpg':'image/jpeg','.wasm':'application/wasm',
@@ -24,13 +25,14 @@ export async function handle(request) {
   const api=routes.get(request.method+' '+pathname)
   if (api) return api(request)
   if (request.method!=='GET' && request.method!=='HEAD') return new Response(null,{status:405})
-  const name=pathname==='/'?'/tour/view.html':pathname
-  if (name!=='/favicon.svg'&&!/^\/tour\/(?:[A-Za-z0-9_-]+\/)*[A-Za-z0-9_-]+\.[A-Za-z0-9]+$/.test(name))
+  const name=pathname==='/'?'/tour/view.html':pathname==='/home'?'/index.html':pathname
+  const media={'/site/film.mp4':'./docs/HouseSim-60s.mp4','/site/en.vtt':'./public/site/en.vtt'}
+  if (name!=='/favicon.svg'&&name!=='/index.html'&&!/^\/(?:tour|site)\/(?:[A-Za-z0-9_-]+\/)*[A-Za-z0-9_-]+\.[A-Za-z0-9]+$/.test(name))
     return new Response(null,{status:404})
   const mime=types.get(extname(name))
   if(!mime)return new Response(null,{status:404})
   try {
-    const bytes=await readFile(new URL('./public'+name,import.meta.url))
+    const bytes=await readFile(new URL(media[name]||'./public'+name,import.meta.url))
     return new Response(request.method==='HEAD'?null:bytes,{headers:{'Content-Type':mime,'Cache-Control':'no-cache'}})
   } catch {return new Response(null,{status:404})}
 }

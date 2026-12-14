@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f8f9f4">
+<title>HouseSim — Move in before you sign.</title>
+<meta name="description" content="Walk through a 3D apartment, test real furniture dimensions, compare layouts and preview daylight before signing a lease. Try HouseSim in your browser.">
+<link rel="canonical" href="https://myh4832.github.io/HouseSim/">
+<link rel="icon" href="./favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="HouseSim">
+<meta property="og:title" content="HouseSim — Move in before you sign.">
+<meta property="og:description" content="Will the bed fit? Can you get past the desk? Try a 3D apartment with your furniture before moving day.">
+<meta property="og:url" content="https://myh4832.github.io/HouseSim/">
+<meta property="og:image" content="https://myh4832.github.io/HouseSim/site/share.jpg">
+<meta property="og:image:alt" content="HouseSim furnished apartment cutaway and project wordmark">
+<meta property="og:image:width" content="1280"><meta property="og:image:height" content="640">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="./site/fonts/Manrope.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="./site/fonts/InstrumentSerif-Italic.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="./site/main.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"HouseSim","description":"A browser-based 3D apartment planner with furniture clearance checks and a daylight simulator.","url":"https://myh4832.github.io/HouseSim/","operatingSystem":"Web","applicationCategory":"DesignApplication","browserRequirements":"WebGL 2","image":"https://myh4832.github.io/HouseSim/site/share.jpg"}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<symbol id="mark" viewBox="0 0 44 44"><path d="M22 3 40 13v18L22 41 4 31V13L22 3ZM4 13l18 10 18-10M22 23v18M10 34V22l6 3.4v12" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke="currentColor"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+<symbol id="diag" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="M8 4v16l12-8Z" fill="currentColor" stroke-linejoin="round"/></symbol>
+<symbol id="gh" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .7a11.6 11.6 0 0 0-3.66 22.6c.58.11.79-.25.79-.56v-2.19c-3.26.71-3.94-1.37-3.94-1.37-.53-1.35-1.3-1.71-1.3-1.71-1.06-.72.08-.71.08-.71 1.17.08 1.79 1.21 1.79 1.21 1.04 1.78 2.73 1.27 3.39.97.1-.75.4-1.27.74-1.56-2.6-.3-5.32-1.3-5.32-5.77 0-1.28.45-2.32 1.2-3.14-.12-.29-.52-1.48.12-3.09 0 0 .98-.31 3.2 1.2a11.27 11.27 0 0 1 5.84 0c2.23-1.51 3.2-1.2 3.2-1.2.64 1.61.24 2.8.12 3.1.75.8 1.19 1.85 1.19 3.13 0 4.48-2.73 5.47-5.33 5.76.42.36.8 1.08.8 2.17v3.2c0 .32.21.68.8.56A11.6 11.6 0 0 0 12 .7Z"/></symbol>
+<symbol id="rotate" viewBox="0 0 24 24"><path d="M7 8 3 8V4M3 8a9 9 0 1 1 0 8M12 3v1"/></symbol>
+<symbol id="turn" viewBox="0 0 24 24"><path d="M5 9c-6 2-4 7 6 7h4m-3-3 3 3-3 3m7-4c5-2 3-7-8-7H9m3-3L9 8l3 3"/></symbol>
+<symbol id="cube" viewBox="0 0 24 24"><path d="M3 7l9-5 9 5v10l-9 5-9-5Zm0 0 9 5 9-5m-9 5v10"/></symbol>
+<symbol id="bed" viewBox="0 0 24 24"><path d="M2 19V5m20 14V9H11v6M2 15h20M8.5 10a2 2 0 1 1-4 0 2 2 0 1 1 4 0Z"/></symbol>
+<symbol id="kitchen" viewBox="0 0 24 24"><path d="M3 10h18M4 10v10h16V10M6 10V5q0-3 4-2v2m2 5v10m4-7h1"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/></symbol>
+<symbol id="floor" viewBox="0 0 24 24"><path d="M3 3h18v18H3ZM3 12h8V8m4 4h6m-8 9v-4"/></symbol>
+</defs>
+</svg>
+<header class="wrap">
+<a href="./" class="logo" aria-label="HouseSim home"><svg><use href="#mark"/></svg>HouseSim</a>
+<nav aria-label="Main"><a href="#how">How it works</a><a href="#fit">Fit check</a><a href="#faq">FAQ</a></nav>
+<div class="right"><a class="repo" href="https://github.com/myh4832/HouseSim"><svg><use href="#gh"/></svg><span>GitHub</span></a><a class="cta small" href="./tour/view.html?furnished=1">Open app <svg><use href="#diag"/></svg></a></div>
+</header>
+<main>
+<section class="hero wrap" aria-labelledby="hero-title">
+<div class="pitch">
+<div class="eyebrow"><i></i> 3D apartment planner</div>
+<h1 id="hero-title">Move in<br><em>before you sign.</em></h1>
+<p>Walk through a listing in 3D. Try your furniture at real dimensions and see where the afternoon sun lands.</p>
+<div class="row"><a class="cta" href="./tour/view.html?furnished=1">Explore the apartment <svg><use href="#arrow"/></svg></a><button class="watch" id="watch"><span><svg><use href="#play"/></svg></span>Watch 60s demo</button></div>
+<div class="quiet">No signup needed <b>·</b> Runs in your browser</div>
+</div>
+<div class="preview" id="viewer">
+<div class="model">
+<img src="./site/apartment.webp" alt="An angled cutaway of a one-bedroom apartment, from the bay window to the entry" fetchpriority="high" id="fallback">
+<canvas id="house" tabindex="0" aria-label="Interactive 3D apartment. Drag or use left and right arrow keys to rotate. Home resets the view."></canvas>
+<a class="spot bedroom" href="./tour/view.html?furnished=1&amp;room=3" data-at="1.4,.65,-1.72"><span><svg><use href="#bed"/></svg>Bedroom</span></a>
+<a class="spot kitchen" href="./tour/view.html?furnished=1&amp;room=2" data-at="-1,.9,2.74"><span><svg><use href="#kitchen"/></svg>Kitchen</span></a>
+</div>
+<div class="viewBar"><div class="picker" role="group" aria-label="Apartment display">
+<button data-scene="furnished" aria-pressed="true">Furnished</button>
+<button data-scene="empty" aria-pressed="false">Empty</button>
+<button data-scene="floor" aria-pressed="false">Top view</button>
+</div><button id="reset" title="Reset angle" aria-label="Reset angle"><svg><use href="#rotate"/></svg></button></div>
+<span class="rotate"><svg><use href="#turn"/></svg>Drag to rotate</span>
+</div>
+</section>
+<section class="details" id="how">
+<div class="wrap">
+<div class="eyebrow">Inside HouseSim</div>
+<div class="sectionTitle"><h2>One apartment. <em>Three decisions.</em></h2><a class="inline" href="./tour/view.html?add=1">Start with your space <svg><use href="#arrow"/></svg></a></div>
+<div class="cards">
+<a href="./tour/view.html?room=3" class="card"><div class="photo"><img src="./site/tour.webp" alt="3D view through the apartment’s sliding partition" width="850" height="830" loading="lazy"><span>01&nbsp; / &nbsp;Tour</span></div>
+<h3>How does it feel?<svg><use href="#diag"/></svg></h3><p>Step inside the 35.75 m² sample flat. Jump from the entry to the window, or walk every meter yourself.</p></a>
+<a href="./tour/view.html?compare=1" class="card"><div class="photo"><img src="./site/layouts.webp" alt="A desk and bed in a cutaway bedroom" width="850" height="830" loading="lazy"><span>02&nbsp; / &nbsp;Layouts</span></div>
+<h3>Where does it all go?<svg><use href="#diag"/></svg></h3><p>Arrange your own furniture or compare up to three suggestions. Lock the pieces that have to stay put.</p></a>
+<a href="./tour/view.html?furnished=1&amp;sun=1" class="card"><div class="photo"><img src="./site/daylight.webp" alt="Sunlight falling across the desk and bedroom floor" width="850" height="830" loading="lazy"><span>03&nbsp; / &nbsp;Daylight</span></div>
+<h3>Will the desk get glare?<svg><use href="#diag"/></svg></h3><p>Change the date and time, check the window direction and lower the blind to see how the light shifts.</p></a>
+</div></div></section>
+<section class="demo wrap" id="fit">
+<div class="testbed"><div class="choices" role="group" aria-label="Choose furniture"><button data-item="bed" aria-pressed="true">Bed</button><button data-item="desk" aria-pressed="false">Desk</button><button data-item="drawer" aria-pressed="false">Drawers</button></div>
+<div class="stage"><img src="./site/bed.webp" width="700" height="555" alt="3D model of a bed frame" loading="lazy" id="product"><div id="tape"><span id="actual">105 cm</span></div></div>
+<strong id="productName">MALM bed frame</strong><small id="size">105 × 209 × 100 cm</small>
+</div>
+<div class="demoText"><div class="eyebrow">Try the fit check</div><h2>The <em>5 cm</em> mistake.</h2>
+<p>A 90 cm mattress fits a 100 cm gap. Its 105 cm frame doesn’t. Try the outside dimensions before you order.</p>
+<div class="gapRow"><label for="gap">Available width</label><output id="gapRead" for="gap">100 cm</output></div>
+<input type="range" min="60" max="150" value="100" id="gap" step="1">
+<div id="result" role="status">5 cm too wide</div>
+<a class="inline" href="./tour/view.html?fit=1">Measure a floor plan <svg><use href="#arrow"/></svg></a>
+</div>
+</section>
+<section id="faq" class="wrap answers"><div><div class="eyebrow">Good to know</div><h2>Before you <em>move.</em></h2></div>
+<div>
+<details open><summary>How close is the model to the real room?</summary><p>The showcase apartment uses a published floor plan and its 35.75 m² floor area. The other samples are approximate templates. Newly added rooms use your area, width and photo cues. Always verify important measurements in person.</p></details>
+<details><summary>Can I use my own listing or furniture?</summary><p>Yes. <a href="./tour/view.html?add=1">Enter your room details</a> or use the included sample listing. Search the catalog, enter product dimensions or add photos and a self-contained GLB model. For live lookups from supported Korean listing and product links, <a href="https://github.com/myh4832/HouseSim#quick-start">run the local app</a>.</p></details>
+<details><summary>Can I send a layout to someone?</summary><p>Open Fit check in a sample apartment and copy the layout link. It includes sizes, positions and basic furniture types. The recipient previews it before applying. For custom rooms, save a PNG plan instead.</p></details>
+<details><summary>How is daylight calculated?</summary><p>The preview estimates direct sun from date, Korean local time, location and orientation. You can adjust obstructions and glazing. Weather and the precise view outside are unknown.</p></details>
+<details><summary>Where is my data stored?</summary><p>Changes are saved in your browser. The public demo works without an account. A copied layout link omits uploaded photos, model files, custom labels and personal listing URLs. Anyone with that link can read the included dimensions.</p></details>
+</div></section>
+<section class="endcap"><div class="wrap"><h2>Will your furniture <em>fit?</em></h2><a class="cta light" href="./tour/view.html?products=1">Find your furniture <svg><use href="#arrow"/></svg></a></div></section>
+</main>
+<footer class="wrap"><a href="./" class="logo"><svg><use href="#mark"/></svg>HouseSim</a><a href="./tour/view.html?lang=ko">한국어</a><a href="https://github.com/myh4832/HouseSim/issues">Feedback</a><a href="https://github.com/myh4832/HouseSim/blob/main/NOTICES.md">Credits</a><a class="repo" href="https://github.com/myh4832/HouseSim"><svg><use href="#gh"/></svg>Star on GitHub</a></footer>
+<dialog id="film" aria-label="HouseSim demo video"><button id="stop" aria-label="Close video">×</button>
+<video controls playsinline preload="none" poster="./site/cover.webp"><source src="./site/film.mp4" type="video/mp4"><track kind="captions" srclang="en" label="English" src="./site/en.vtt" default></video>
+</dialog>
+<script type="module" src="./site/start.mjs"></script>
+</body></html>

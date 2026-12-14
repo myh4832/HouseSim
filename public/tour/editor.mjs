@@ -1,4 +1,4 @@
-import {localize} from './locale.mjs'
+import {localize,language} from './locale.mjs'
 import * as T from './three.mjs'
 import {models,canWalk,shape,dist,limit,fitOne,isValid,comparePlans} from './planner.mjs'
 import {safe} from './library.mjs'
@@ -164,6 +164,9 @@ export function editor({home,scene,wake,changed,mode,toast,enter,svg,top,icon}){
    const summary=document.createElement('small')
    summary.textContent=(!saved.length?active.placed.map(p=>p.title).join(' · '):'가구 '+active.placed.length+'개　·　위치 고정 '+saved.filter(v=>v.locked).length+'개')
    caption.append(summary)
+   const check=document.createElement('button')
+   check.id='fitCompare';check.textContent=language==='ko'?'치수 확인':'Fit check'
+   check.onclick=()=>$('fitButton').click();el.insertBefore(check,$('useRec'))
    $('cancelRec').onclick=()=>cancel()
    $('useRec').onclick=()=>{save(active.placed);toast('추천 배치를 저장했습니다')}
   }else{
@@ -243,6 +246,12 @@ export function editor({home,scene,wake,changed,mode,toast,enter,svg,top,icon}){
     const q=fitOne(home,base,saved);if(!q)return false;save([...saved,q],q.id);return true},
    photoPreview(p){if(p===null&&!photoSet)return;photoSet=p;sync()},
    dragTo,pick,release,emptyTap,undo,cancel,advise,light,items:()=>saved,
+   displayed:()=>output(),
+   useLayout(rows,persist=true){
+     const next=rows.map(row=>({...row,id:n++}))
+     if(persist)save(next)
+     else if(!saved.length){saved=next;sync();changed(saved);panel()}
+   },
    get comparing(){return preview!==null},
    get dragging(){return !!drag}
  }

@@ -153,6 +153,11 @@ export function shop({home,items,place,toast}){
   choose(p);photo(p.thumb||p.image||p.front)
   status('제품 치수를 읽고 있어요…')
   try{
+   if(document.documentElement.hasAttribute('data-demo')&&p.url&&!p.w&&!p.glb&&!p.uid){
+     $('editDetails').open=true
+     await update(true,document.documentElement.lang==='ko'?'실제 제품 치수를 입력해 주세요.':'Enter the product dimensions. Live lookup is available locally.')
+     return
+   }
    if(p.url&&!p.w&&!p.glb&&!p.uid&&fetchPage){
     const info=await post({url:p.url})
     if(v!==version)return
@@ -280,6 +285,7 @@ export function shop({home,items,place,toast}){
  modal.onclose=()=>{version++;clearTimeout(timer)}
  $('openShop').onclick=async()=>{
   modal.showModal();modal.classList.remove('selected')
+  if(document.documentElement.hasAttribute('data-demo'))$('searchHan').hidden=true
   $('subtitle').textContent=home.name+' · 전용 '+home.area+'㎡'
   if(!catalog.length){
     try{catalog=await (await fetch('/tour/products/catalog.json')).json()}catch{$('found').textContent='목록을 열지 못했어요.'}

@@ -6,9 +6,12 @@ import {world,T} from './room.mjs'
 import {editor} from './editor.mjs'
 import {navigation,dist,shape} from './planner.mjs'
 import {bootstrap,safe,picture} from './library.mjs'
+import {installReview} from './review.mjs'
+import {furnished} from './stage.mjs'
 installLanguage()
 const $=id=>document.getElementById(id),PI=Math.PI,clamp=(x,a,b)=>Math.min(Math.max(x,a),b),angle=x=>Math.atan2(Math.sin(x),Math.cos(x))
 const icons={
+ ruler:'M3 16 16 3l5 5L8 21ZM6 13l2 2M9 10l3 3M12 7l2 2M15 4l3 3',
  search:'M15 15L21 21M18 10.5A7.5 7.5 0 1 1 3 10.5A7.5 7.5 0 0 1 18 10.5',
  chair:'M5 11V6Q5 3 8 3H16Q19 3 19 6V11M5 19V22M19 19V22M2 11Q2 9 4 9T6 11V14H18V11Q18 9 20 9T22 11V17Q22 19 20 19H4Q2 19 2 17Z',
  trash:'M3 6H21M5 6L6 21H18L19 6M9 6V3H15V6M10 10V17M14 10V17',
@@ -537,6 +540,14 @@ try{
  const store=shop({home,items:ed.items,place:ed.placeProduct,toast})
  toolsUI=sunControls({home,mode:()=>mode,enter:setMode,wake,ed,changed,toast,go,icon,svg,toggleLight:()=>$('light').click(),light:()=>lamp,nearestPhoto,showPhoto,pics,picture,relocate,poses,view})
  const qs=new URLSearchParams(location.search)
+ if(qs.has('furnished')&&!home.generic&&!ed.items().length){
+    ed.useLayout(furnished(home),false)
+ }
+ const roomNumber=Number(qs.get('room'))
+ if(Number.isInteger(roomNumber)&&roomNumber>0&&poses[roomNumber-1])go(roomNumber)
+ if(qs.has('overview'))setMode('orbit')
+ if(qs.has('add'))$('add').click()
+ installReview(home,ed,setMode,toast)
  if(qs.has('edit')||qs.has('compare'))setMode('edit')
  if(qs.has('products')){setMode('edit');store.open()}
  else if(qs.has('compare'))ed.advise()

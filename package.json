@@ -1,7 +1,7 @@
 {
   "name": "housesim",
-  "version": "1.0.0",
-  "description": "Walk through a listing, try real furniture dimensions and study daylight before moving.",
+  "version": "1.1.0",
+  "description": "Move in before you sign. A 3D apartment planner for testing furniture clearances, layouts and daylight.",
   "type": "module",
   "private": true,
   "engines": {
@@ -10,6 +10,7 @@
   "scripts": {
     "start": "node server.mjs",
     "dev": "node server.mjs",
-    "test": "node --test test/*.test.mjs"
+    "test": "node --test test/*.test.mjs",
+    "build": "node scripts/build-pages.mjs"
   }
 }

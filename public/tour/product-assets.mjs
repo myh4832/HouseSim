@@ -22,7 +22,7 @@ export async function restoreProducts(){
 export function pictureSrc(url){
  if(!url)return ''
  if(url.startsWith('https:'))return '/api/product-image?src='+encodeURIComponent(url)
- return /^(?:blob:|data:image\/|\/tour\/products\/)/.test(url)?url:''
+ return /^(?:blob:|data:image\/)/.test(url)||url.startsWith('/tour/products/')?url:''
 }
 export async function smallPhoto(input){
  const src=typeof input==='string'?pictureSrc(input):URL.createObjectURL(input)

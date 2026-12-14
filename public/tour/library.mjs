@@ -132,6 +132,11 @@ export async function bootstrap(){
    if([H,M].includes(n)){if(home.id===n)modal.close();else navigate(n);return}
    const old=list.find(p=>p.id==='zig-'+n||nid&&p.id==='네이버 부동산-'+nid||p.url===input)
    if(old){navigate(old.id);return}
+   if(document.documentElement.hasAttribute('data-demo')){
+     forms.open=true
+     msg(document.documentElement.lang==='ko'?'온라인 데모에서는 아래에 매물 정보를 붙여 넣어 주세요. 링크 자동 가져오기는 로컬 버전에서 지원합니다.':'Paste the listing details below. Importing a new URL requires the local Node app.')
+     $('copied').focus();return
+   }
    busy(true);msg('공개 매물 정보와 사진을 읽고 있어요…')
    try{
     const url=new URL(input)

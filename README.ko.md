@@ -1,10 +1,20 @@
-![HouseSim](docs/banner.jpg)
+[![HouseSim](docs/banner.jpg)](https://myh4832.github.io/HouseSim/)
 
 # HouseSim
 
 이사 전에 가구부터 놓아 보는 3D 집 구경 도구입니다. [1분 소개 영상](docs/HouseSim-60s.mp4)과 [한국어 자막](docs/HouseSim-60s.ko.srt)을 함께 볼 수 있습니다.
 
-## 시작하기
+[홈페이지](https://myh4832.github.io/HouseSim/) · [한국어 3D 투어](https://myh4832.github.io/HouseSim/tour/view.html?furnished=1&lang=ko) · [치수 확인](https://myh4832.github.io/HouseSim/tour/view.html?fit=1&lang=ko) · [추천 배치](https://myh4832.github.io/HouseSim/tour/view.html?compare=1&lang=ko)
+
+## 침대 옆에 얼마나 남을까요?
+
+예시 평면도에서 침대의 오른쪽을 선택하면 벽까지 58cm가 남습니다. 줄자를 선택하고 도면에서 두 지점을 눌러 다른 길이도 확인할 수 있습니다. 현장에서 잰 폭을 따로 입력하면 가구의 실제 가로나 깊이와 비교해 몇 cm가 부족한지 알 수 있습니다.
+
+**PNG 저장**으로 가구 번호와 치수, 선택한 거리가 표시된 평면도를 가져가세요. 예시 공간에서는 **배치 링크 복사**로 다른 사람과 같은 배치안을 열어 볼 수 있습니다. 링크에는 가구 종류와 치수, 위치가 포함됩니다. 업로드한 사진이나 개인이 붙인 제품 이름, 개인 매물 주소는 제외합니다.
+
+온라인 공개 데모에서는 직접 입력한 면적과 사진으로 새 공간을 만들 수 있습니다. 지원하는 매물·상품 링크에서 실시간 정보를 가져올 때는 로컬 앱을 사용하세요.
+
+## 로컬에서 시작하기
 
 Node.js 22.13 이상과 WebGL 2를 지원하는 브라우저가 필요합니다. 프로젝트 폴더에서 아래 명령을 실행합니다.
 

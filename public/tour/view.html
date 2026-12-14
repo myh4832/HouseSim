@@ -2,7 +2,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="icon" href="/favicon.svg">
 <title>HouseSim · 3D tours and furniture layouts</title>
-<link rel="stylesheet" href="/tour/style.css"><link rel="stylesheet" href="/tour/studio.css"><link rel="stylesheet" href="/tour/v2.css">
+<link rel="stylesheet" href="/tour/style.css"><link rel="stylesheet" href="/tour/studio.css"><link rel="stylesheet" href="/tour/v2.css"><link rel="stylesheet" href="/tour/review.css">
 </head><body>
 <main id="app">
 <canvas id="view" tabindex="0" aria-label="3D tour. Drag to look around and click the floor to move."></canvas>
@@ -23,7 +23,7 @@
 <button class="circle" id="expand" data-icon="full" aria-label="Full screen" title="Full screen"></button>
 </div></header>
 <div id="spots"></div>
-<div id="actions"><button id="comparePhoto" data-icon="photo">Compare</button><button id="slide" data-icon="door">Close divider</button><button id="lookout" data-icon="view">View outside</button><button id="furnish" data-icon="chair">Furnish</button></div>
+<div id="actions"><button id="comparePhoto" data-icon="photo">Compare</button><button id="slide" data-icon="door">Close divider</button><button id="lookout" data-icon="view">View outside</button><button id="fitWalk" data-icon="ruler">Fit check</button><button id="furnish" data-icon="chair">Furnish</button></div>
 <div id="floor">
 <button id="planToggle" data-icon="plan" aria-expanded="true">Floor plan</button>
 <div id="mapWrap"><canvas id="map" width="692" height="298" aria-label="Floor plan. Click a point to go there."></canvas></div>
@@ -41,7 +41,7 @@
  <div id="compare" hidden></div>
  <div id="editFoot">
  <div id="inspector" hidden></div>
- <div id="editTools"><button id="topView" data-icon="plan">Top view</button><button id="hideItems" data-icon="eye">Hide items</button><button id="visit" data-icon="walk">Walk</button></div>
+ <div id="editTools"><button id="topView" data-icon="plan">Top view</button><button id="hideItems" data-icon="eye">Hide items</button><button id="fitButton" data-icon="ruler">Fit check</button><button id="visit" data-icon="walk">Walk</button></div>
  </div>
  <div id="editHint">Drag furniture to move it. Drag empty space to rotate.</div>
 </section>
@@ -69,6 +69,7 @@
 <dialog id="guide"><div class="dialogHead"><h2 id="guideTitle">HouseSim</h2><button id="closeHelp" data-icon="close" aria-label="Close"></button></div>
 <p id="location" class="muted"></p><div class="facts" id="facts"></div>
 <h3>How to explore</h3>
+<p><b>Fit check</b>　Select furniture to inspect gaps on all four sides. Tap two points with the tape measure, check a measured gap or save the plan as a PNG.</p>
 <p><b>Tour</b>　Click the floor or a room name to jump there. Drag to look around. Walk with WASD, arrow keys or the joystick. Use the eye button to change height.</p>
 <p><b>3D plan</b>　Drag to orbit, scroll or pinch to zoom, and tap the floor to step inside.</p>
 <p><b>Furnish</b>　Add and drag furniture. Edit its dimensions in cm or rotate by 90°. Locked items stay in place. Layouts save automatically for each home in this browser.</p>
