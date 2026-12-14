@@ -1,3 +1,4 @@
+import {localize,productTitle} from './locale.mjs'
 import * as T from './three.mjs'
 import {models,fitOne} from './planner.mjs'
 import {library,productDB,generate,pictureSrc,keepTemplate,smallPhoto,swatch,loadModel} from './product-assets.mjs'
@@ -123,7 +124,7 @@ export function shop({home,items,place,toast}){
    }catch(e){if(v===version)status(/[가-힣]/.test(e.message)?e.message:'이 모델은 열 수 없어요. 사진이나 치수로 진행해 주세요.',true)}
  }
  function choose(p){
-  sel={...p,mode:p.mode||'shape',kind:p.kind||'object',color:p.color||colorGuess(p.name||'')}
+  sel={...p,name:productTitle(p),mode:p.mode||'shape',kind:p.kind||'object',color:p.color||colorGuess(p.name||'')}
   currentUnit=1;$('punit').value='1';fields();$('pLabel').value=sel.name||'';$('pType').value=sel.kind;$('pColor').value=sel.color
   $('specText').value='';$('editDetails').open=!(p.w&&p.h&&p.d);$('otherPhotos').replaceChildren()
   const photos=Array.from(new Set([p.sizeImage,...(p.images||[])].filter(Boolean)))
@@ -176,7 +177,7 @@ export function shop({home,items,place,toast}){
  function cards(reset=true){
    if(reset){$('cards').replaceChildren();$('cards').scrollTop=0;batch=18}
    for(const p of shown.slice(reset?0:batch-18,batch)){
-    const b=document.createElement('button');b.className='cardP';b.setAttribute('aria-label',p.name)
+    const b=document.createElement('button');b.className='cardP';b.setAttribute('aria-label',productTitle(p))
     const url=p.thumb||p.image||p.front
     const pic=document.createElement('span');pic.className='picP'
     const img=new Image();img.alt='';img.loading='lazy';img.decoding='async'
@@ -185,7 +186,7 @@ export function shop({home,items,place,toast}){
      img.onerror=()=>{if(!img.dataset.tried&&url.startsWith('https:')){img.dataset.tried='1';img.src=pictureSrc(url)}else pic.textContent=kindLabel[p.kind]||'제품'}
      pic.append(img)
     }else pic.textContent=p.mode==='glb'?'3D · GLB':kindLabel[p.kind]||'제품'
-    b.append(pic);const label=document.createElement('b');label.textContent=p.name
+    b.append(pic);const label=document.createElement('b');label.textContent=productTitle(p)
     const info=document.createElement('small');info.textContent=p.w&&p.h&&p.d?dims(p):(p.brand||'IKEA')+' · '+(kindLabel[p.kind]||p.category||'가구')
     b.append(label,info);b.onclick=()=>select(p);$('cards').append(b)
    }
@@ -194,13 +195,13 @@ export function shop({home,items,place,toast}){
  }
  function filter(){
   let q=find.value.trim(),terms=q.toLowerCase().split(/\s+/).map(compact)
-  for(let b of $('categoryStrip').children)b.classList.toggle('on',b.textContent===category)
+  for(let b of $('categoryStrip').children)b.classList.toggle('on',b.dataset.category===category)
   let source=category==='내 제품'?[...library.values()].reverse():catalog
-  shown=source.filter(p=>(category==='전체'||category==='내 제품'||(category==='수납'?['shelf','drawer','closet','side'].includes(p.kind):category==='테이블'?['dining','table','side'].includes(p.kind):kindLabel[p.kind]===category))&&terms.every(t=>compact([p.name,p.brand,p.sku,p.url,p.category,kindLabel[p.kind]].join(' ')).includes(t)))
+  shown=source.filter(p=>(category==='전체'||category==='내 제품'||(category==='수납'?['shelf','drawer','closet','side'].includes(p.kind):category==='테이블'?['dining','table','side'].includes(p.kind):kindLabel[p.kind]===category))&&terms.every(t=>compact([p.name,p.brand,p.sku,p.url,p.category,kindLabel[p.kind],localize(kindLabel[p.kind]),p.kind,productTitle(p)].join(' ')).includes(t)))
   $('found').textContent=(category==='내 제품'?'저장한 제품':'이케아 코리아')+' '+shown.length+'개'
   cards()
  }
- for(let k of cats){let b=document.createElement('button');b.textContent=k;b.onclick=()=>{category=k;if(/^https?:/.test(find.value))find.value='';filter()};$('categoryStrip').append(b)}
+ for(let k of cats){let b=document.createElement('button');b.dataset.category=k;b.textContent=localize(k);b.onclick=()=>{category=k;if(/^https?:/.test(find.value))find.value='';filter()};$('categoryStrip').append(b)}
  for(let [k,t] of Object.entries(kindLabel))$('pType').add(new Option(t,k))
  $('searchForm').onsubmit=e=>{
   e.preventDefault();let term=find.value.trim()

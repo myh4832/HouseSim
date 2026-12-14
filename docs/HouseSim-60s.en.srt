@@ -1,111 +1,98 @@
 1
-00:00:00,000 --> 00:00:02,960
-A 90 cm bed should fit in a 1 m gap, right?
+00:00:00,240 --> 00:00:02,970
+Will a 90 cm bed fit in a 1 m gap?
 
 2
-00:00:03,000 --> 00:00:03,970
-This one won’t.
+00:00:03,110 --> 00:00:03,970
+Nope.
 
 3
-00:00:04,000 --> 00:00:05,500
-90 cm is the mattress width.
+00:00:04,160 --> 00:00:07,866
+90 is the mattress.
+The frame is 105.
 
 4
-00:00:05,500 --> 00:00:07,930
-With the frame, this bed is 105 cm wide.
+00:00:08,230 --> 00:00:09,927
+That's why I built HouseSim.
 
 5
-00:00:08,000 --> 00:00:09,400
-That’s why I built this.
+00:00:10,740 --> 00:00:12,633
+Try your furniture before you move.
 
 6
-00:00:09,400 --> 00:00:10,490
-HouseSim
+00:00:13,740 --> 00:00:16,072
+Paste a listing link from Naver Real Estate.
 
 7
-00:00:10,500 --> 00:00:13,400
-Try your furniture in a place before you move.
+00:00:16,740 --> 00:00:18,850
+This one's modeled from a floor plan.
 
 8
-00:00:13,500 --> 00:00:16,420
-Paste this listing link from Naver Real Estate.
-
-9
-00:00:16,500 --> 00:00:19,900
-This home, modeled from its floor plan, opens in 3D.
-
-10
-00:00:20,000 --> 00:00:20,960
+00:00:20,130 --> 00:00:20,970
 Entryway.
 
-11
-00:00:21,000 --> 00:00:21,960
+9
+00:00:21,130 --> 00:00:21,970
 Kitchen.
 
+10
+00:00:22,130 --> 00:00:22,970
+Bedroom.
+
+11
+00:00:23,430 --> 00:00:25,245
+Will my bed and desk both fit?
+
 12
-00:00:22,000 --> 00:00:22,970
-And the bedroom.
+00:00:26,330 --> 00:00:27,865
+I found my IKEA bed,
 
 13
-00:00:23,000 --> 00:00:25,940
-But is there space for a bed AND a desk?
+00:00:28,130 --> 00:00:29,848
+added a desk and some drawers,
 
 14
-00:00:26,000 --> 00:00:27,960
-Let’s find my IKEA bed,
+00:00:30,440 --> 00:00:33,190
+and look. The desk cuts right into the bed.
 
 15
-00:00:28,000 --> 00:00:29,970
-then add a desk and a drawer unit.
+00:00:33,630 --> 00:00:35,016
+Let's try auto layout.
 
 16
-00:00:30,000 --> 00:00:31,510
-At their actual dimensions,
+00:00:35,630 --> 00:00:37,970
+Same furniture. Three options.
 
 17
-00:00:31,510 --> 00:00:33,400
-the desk and bed overlap here.
+00:00:38,130 --> 00:00:39,970
+One. Desk by the window.
 
 18
-00:00:33,500 --> 00:00:35,470
-Let’s try the layout suggestions.
+00:00:40,130 --> 00:00:41,806
+Two. Bed in the middle.
 
 19
-00:00:35,500 --> 00:00:37,970
-Same furniture, three ways to arrange it.
+00:00:42,130 --> 00:00:44,272
+Three. Keep work out of the bedroom.
 
 20
-00:00:38,000 --> 00:00:39,950
-1. A desk by the window.
+00:00:44,690 --> 00:00:47,400
+I like the window. But what about glare?
 
 21
-00:00:40,000 --> 00:00:41,920
-2. The bed in the middle.
+00:00:47,740 --> 00:00:50,936
+It faces southwest.
+Let's fast-forward to three.
 
 22
-00:00:42,000 --> 00:00:44,480
-3. Separate work and sleep spaces.
+00:00:51,130 --> 00:00:53,428
+Okay, lower the blind a little.
 
 23
-00:00:44,500 --> 00:00:47,450
-I like the window. What about afternoon glare?
+00:00:53,740 --> 00:00:56,970
+Dimensions and daylight are estimates.
+Always measure first.
 
 24
-00:00:47,500 --> 00:00:50,990
-I set it to southwest and scrubbed through the day.
-
-25
-00:00:51,000 --> 00:00:53,470
-Oh, let’s lower the blind just this much.
-
-26
-00:00:53,500 --> 00:00:55,320
-Room dimensions and sunlight are estimates.
-
-27
-00:00:55,320 --> 00:00:56,970
-Always measure in person.
-
-28
-00:00:57,000 --> 00:00:59,920
-Which layout would you choose?
+00:00:57,430 --> 00:00:58,867
+Which one would you pick?

@@ -1,3 +1,4 @@
+import {installLanguage,localize,planImage} from './locale.mjs'
 import {preload,restoreProducts} from './product-assets.mjs'
 import {shop} from './shop.mjs'
 import {sunControls,fixtureSetup} from './sun.mjs'
@@ -5,6 +6,7 @@ import {world,T} from './room.mjs'
 import {editor} from './editor.mjs'
 import {navigation,dist,shape} from './planner.mjs'
 import {bootstrap,safe,picture} from './library.mjs'
+installLanguage()
 const $=id=>document.getElementById(id),PI=Math.PI,clamp=(x,a,b)=>Math.min(Math.max(x,a),b),angle=x=>Math.atan2(Math.sin(x),Math.cos(x))
 const icons={
  search:'M15 15L21 21M18 10.5A7.5 7.5 0 1 1 3 10.5A7.5 7.5 0 0 1 18 10.5',
@@ -39,7 +41,7 @@ for(let el of document.querySelectorAll('[data-icon]'))icon(el,el.dataset.icon,e
 const view=$('view'),dock=$('dock'),map=$('map'),ctx=map.getContext('2d'),joy=$('joy'),modeButtons=[...document.querySelectorAll('[data-mode]')],dialog=$('guide')
 const small=()=>innerWidth<=850||matchMedia('(pointer:coarse)').matches
 const home=await bootstrap(),{X,start:Z0,end:Z2,mid,front,poses,initial,heim}=home
-const dor=!!home.doryong,pics=dor?['/tour/d/plan.svg']:home.photos,showN=pics.length
+const dor=!!home.doryong,pics=dor?[planImage]:home.photos,showN=pics.length
 const thumbs={}
 const stations=home.stations.map((id,i)=>[poses[id-1].label,id,home.generic?i+1:heim&&id===13?2:id])
 const photoPose=i=>home.generic?poses[(home.stations[(i-1)%home.stations.length]||1)-1]:poses[i-1]
@@ -466,7 +468,8 @@ function draw(){
  animateRoom(over,camera.position,door,lit,clearPane,renderer,camera)
  renderer.render(scene,camera)
  const note=dor?'네이버 35B 평면도 기반 · 치수 추정':home.generic?'면적 기반 추정 · 실측 필요':!showN?'예시 공간 · 치수 추정':!heim?'사진 기반 3D 재구성':!over&&region()===9?'사진 기반 3D · 욕실 입구 추정':!over&&region()===13?'사진 기반 3D · 현관 구조 추정':'사진 기반 3D 재구성'
- if($('note').textContent!==note)$('note').textContent=note
+ const displayNote=localize(note)
+ if($('note').textContent!==displayNote)$('note').textContent=displayNote
  if(!over){
   updateSpots()
   if($('eye').getAttribute('aria-pressed')!==String(eye!==0))$('eye').setAttribute('aria-pressed',eye!==0)

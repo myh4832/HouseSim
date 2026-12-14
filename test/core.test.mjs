@@ -17,7 +17,7 @@ const req=(path,body)=>handle(new Request('http://localhost'+path,body?{
 }:{}))
 test('serves the UI, JS and template assets',async()=>{
   assert.match(await (await req('/')).text(),/HouseSim/)
-  for(const file of ['app.mjs','style.css','products/example.glb','loader.mjs','h/light.png','m/light.png','d/light.png','d/plan.svg'])
+  for(const file of ['app.mjs','style.css','products/example.glb','loader.mjs','h/light.png','m/light.png','d/light.png','d/plan.svg','d/plan-en.svg','locale.mjs'])
     assert.equal((await req('/tour/'+file)).status,200,file)
   assert.equal((await req('/server.mjs')).status,404)
   const list=await(await req('/tour/products/catalog.json')).json()
@@ -39,7 +39,7 @@ test('parses Korean unit labels',()=>{
   assert.equal(cm(1050,'mm'),105)
 })
 for(const raw of catalog){
-  test(raw.name+' · every sample layout fits, permits walking and matches product dimensions',()=>{
+  test('Template '+raw.id+' · every sample layout fits, permits walking and matches product dimensions',()=>{
     const h=configure(raw)
     fixtureSetup(h)
     assert.ok(makeRoom(h).pieces.length>40)

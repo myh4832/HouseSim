@@ -143,3 +143,23 @@ body.withMatch :is(header,#actions,#dockArea,#floor,#note,#zoom,#spots,#hint,#jo
 @media(max-height:555px){#sunPanel{top:55px;max-height:calc(100dvh - 70px);width:270px;right:9px}#sunPanel .titleRow{display:none}body.withSun #dockArea{display:none}}
 
 #loading .hsLogo svg{height:56px;width:56px;stroke-width:1.6;color:#a7f5d3}#loading strong{font-weight:830;font-size:1.65rem;letter-spacing:-.048em}
+/* HouseSim language and compact controls */
+#lib .dialogHead #language{margin-left:auto;margin-right:10px;width:auto;flex:none;padding:5px 11px;font-size:13px;background:#edf5f0;border-radius:16px;color:#075c4d}
+html[lang=en] #wipe:before{content:"Photo"}
+html[lang=en] #wipe:after{content:"3D model"}
+html[lang=en] #brandInfo{white-space:nowrap;text-overflow:ellipsis}
+html[lang=en] #cats button{font-size:12px;padding-inline:4px}
+html[lang=en] .alts button{font-size:12px}
+html[lang=en] #mode button{padding-inline:12px}
+html[lang=en] #actions button{white-space:nowrap}
+html[lang=en] #shop button{word-break:normal}
+html[lang=en] #catalog .panelFoot button,html[lang=en] #openShop{white-space:nowrap}
+@media(max-width:550px){
+ html[lang=en] #mode button{font-size:13px;gap:4px;padding-inline:9px}
+ html[lang=en] #cats{max-width:calc(100vw - 90px);overflow:auto}
+ html[lang=en] #lib .dialogHead h2{font-size:16px}
+ html[lang=en] #actions button{font-size:12px;padding-inline:8px}
+ html[lang=en] #extract{padding-inline:10px;font-size:13px}
+ html[lang=en] #actions{max-width:97vw;gap:5px}
+}
+@media(max-width:399px){html[lang=en] #actions button svg,html[lang=en] #mode button svg{display:none}}

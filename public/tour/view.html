@@ -1,79 +1,79 @@
-<!doctype html><html lang="ko"><head>
+<!doctype html><html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="icon" href="/favicon.svg">
-<title>HouseSim · 3D 투어와 가구 배치</title>
+<title>HouseSim · 3D tours and furniture layouts</title>
 <link rel="stylesheet" href="/tour/style.css"><link rel="stylesheet" href="/tour/studio.css"><link rel="stylesheet" href="/tour/v2.css">
 </head><body>
 <main id="app">
-<canvas id="view" tabindex="0" aria-label="실내 3D 공간. 드래그해 시선을 돌리고 바닥을 눌러 이동합니다."></canvas>
-<section id="photo" hidden aria-label="실제 매물 사진"><img alt="" id="fullphoto">
-<button id="prev" class="circle" data-icon="prev" aria-label="이전 사진"></button>
-<button id="next" class="circle" data-icon="next" aria-label="다음 사진"></button><div id="phdesc"></div></section>
+<canvas id="view" tabindex="0" aria-label="3D tour. Drag to look around and click the floor to move."></canvas>
+<section id="photo" hidden aria-label="Listing photos"><img alt="" id="fullphoto">
+<button id="prev" class="circle" data-icon="prev" aria-label="Previous photo"></button>
+<button id="next" class="circle" data-icon="next" aria-label="Next photo"></button><div id="phdesc"></div></section>
 <div id="shade"></div>
 <header>
-<div id="brand"><button id="choose" title="매물 변경" aria-label="매물 변경"><span id="brandMark" data-icon="cube"></span><span><strong id="brandName">HouseSim</strong><span id="brandInfo"></span></span><span id="carat"></span></button></div>
-<nav id="mode" aria-label="보기 방식">
-<button data-mode="walk" data-icon="walk">실내 투어</button><button data-mode="orbit" data-icon="iso">입체도</button>
-<button data-mode="edit" data-icon="chair">가구 배치</button><button data-mode="photo" data-icon="photo">사진</button>
+<div id="brand"><button id="choose" title="Switch home" aria-label="Switch home"><span id="brandMark" data-icon="cube"></span><span><strong id="brandName">HouseSim</strong><span id="brandInfo"></span></span><span id="carat"></span></button></div>
+<nav id="mode" aria-label="View mode">
+<button data-mode="walk" data-icon="walk">Tour</button><button data-mode="orbit" data-icon="iso">3D plan</button>
+<button data-mode="edit" data-icon="chair">Furnish</button><button data-mode="photo" data-icon="photo">Photos</button>
 </nav>
 <div id="tools">
-<button id="add" data-icon="plus" title="매물 링크 추가" aria-label="매물 추가"><span>매물 추가</span></button>
-<button id="sunStudy" data-icon="sun" aria-label="채광과 기존 가구" title="채광과 기존 가구"><span>채광</span></button><button class="circle" id="light" data-icon="sun" aria-label="조명 끄기" title="조명 끄기"></button>
-<button class="circle" id="help" data-icon="info" aria-label="매물 정보 및 조작법" title="정보와 조작법"></button>
-<button class="circle" id="expand" data-icon="full" aria-label="전체 화면" title="전체 화면"></button>
+<button id="add" data-icon="plus" title="Add a listing link" aria-label="Add home"><span>Add home</span></button>
+<button id="sunStudy" data-icon="sun" aria-label="Daylight &amp; fixtures" title="Daylight &amp; fixtures"><span>Sun</span></button><button class="circle" id="light" data-icon="sun" aria-label="Turn off lights" title="Turn off lights"></button>
+<button class="circle" id="help" data-icon="info" aria-label="About this home and controls" title="About &amp; controls"></button>
+<button class="circle" id="expand" data-icon="full" aria-label="Full screen" title="Full screen"></button>
 </div></header>
 <div id="spots"></div>
-<div id="actions"><button id="comparePhoto" data-icon="photo">실사 비교</button><button id="slide" data-icon="door">중문 닫기</button><button id="lookout" data-icon="view">창밖 보기</button><button id="furnish" data-icon="chair">가구 놓기</button></div>
+<div id="actions"><button id="comparePhoto" data-icon="photo">Compare</button><button id="slide" data-icon="door">Close divider</button><button id="lookout" data-icon="view">View outside</button><button id="furnish" data-icon="chair">Furnish</button></div>
 <div id="floor">
-<button id="planToggle" data-icon="plan" aria-expanded="true">평면도</button>
-<div id="mapWrap"><canvas id="map" width="692" height="298" aria-label="평면도. 원하는 지점을 눌러 이동합니다."></canvas></div>
+<button id="planToggle" data-icon="plan" aria-expanded="true">Floor plan</button>
+<div id="mapWrap"><canvas id="map" width="692" height="298" aria-label="Floor plan. Click a point to go there."></canvas></div>
 </div>
-<div id="joy" aria-label="이동 스틱"><span></span></div><div id="hint"></div><div id="note">사진 기반 3D 재구성</div>
-<div id="dockArea"><div id="dock" aria-label="공간 바로가기"></div></div>
-<div id="zoom"><button aria-label="확대" id="zin" data-icon="plus"></button><button aria-label="축소" id="zout" data-icon="minus"></button><button id="eye" data-icon="eye" title="눈높이 변경" aria-label="눈높이 변경"></button><button title="시점 초기화" aria-label="시점 초기화" id="reset" data-icon="reset"></button></div>
-<section id="studio" aria-label="가구 편집">
+<div id="joy" aria-label="Joystick"><span></span></div><div id="hint"></div><div id="note">3D model from photos</div>
+<div id="dockArea"><div id="dock" aria-label="Jump to a room"></div></div>
+<div id="zoom"><button aria-label="Zoom in" id="zin" data-icon="plus"></button><button aria-label="Zoom out" id="zout" data-icon="minus"></button><button id="eye" data-icon="eye" title="Eye height" aria-label="Eye height"></button><button title="Reset view" aria-label="Reset view" id="reset" data-icon="reset"></button></div>
+<section id="studio" aria-label="Arrange furniture">
  <aside id="catalog">
- <div class="bar"><b>가구 배치</b><span id="count"></span><button id="undo" data-icon="undo" aria-label="실행 취소" title="실행 취소"></button><button id="empty" data-icon="trash" title="가구 모두 비우기" aria-label="가구 모두 비우기"></button></div>
- <button id="openShop" data-icon="search">실제 제품 찾기</button><div class="tabs" id="cats"></div>
+ <div class="bar"><b>Furnish</b><span id="count"></span><button id="undo" data-icon="undo" aria-label="Undo" title="Undo"></button><button id="empty" data-icon="trash" title="Clear all furniture" aria-label="Clear all furniture"></button></div>
+ <button id="openShop" data-icon="search">Find real products</button><div class="tabs" id="cats"></div>
  <div id="items"></div>
- <div class="panelFoot"><button id="setup">침대 + PC + 서랍장</button><button class="primary" id="advise" data-icon="spark">추천 배치</button></div>
+ <div class="panelFoot"><button id="setup">Starter set</button><button class="primary" id="advise" data-icon="spark">Auto layout</button></div>
  </aside>
  <div id="compare" hidden></div>
  <div id="editFoot">
  <div id="inspector" hidden></div>
- <div id="editTools"><button id="topView" data-icon="plan">위에서 보기</button><button id="hideItems" data-icon="eye">빈집 비교</button><button id="visit" data-icon="walk">걸어보기</button></div>
+ <div id="editTools"><button id="topView" data-icon="plan">Top view</button><button id="hideItems" data-icon="eye">Hide items</button><button id="visit" data-icon="walk">Walk</button></div>
  </div>
- <div id="editHint">가구를 끌어 이동 · 빈 곳을 드래그해 회전</div>
+ <div id="editHint">Drag furniture to move it. Drag empty space to rotate.</div>
 </section>
 <div id="toast" role="status"></div>
-<div id="loading"><span class="hsLogo" data-icon="cube"></span><strong>HouseSim</strong><span>공간을 준비하고 있어요</span></div>
+<div id="loading"><span class="hsLogo" data-icon="cube"></span><strong>HouseSim</strong><span>Preparing your home…</span></div>
 <dialog id="lib">
- <div class="dialogHead"><h2>HouseSim · 내 공간</h2><button id="closeLib" data-icon="close" aria-label="닫기"></button></div>
- <p class="muted">매물을 선택하거나 새 집을 둘러보세요.</p>
+ <div class="dialogHead"><h2>HouseSim · My homes</h2><button id="language" type="button" data-language lang="ko">한국어</button><button id="closeLib" data-icon="close" aria-label="Close"></button></div>
+ <p class="muted">Choose a saved home or add a new one.</p>
  <div id="homeList"></div>
- <h3>매물 링크로 시작하기</h3>
- <div class="linkRow"><input id="urlInput" type="url" inputmode="url" aria-label="매물 주소" placeholder="직방 · 네이버 지도에서 선택한 매물 주소"><button id="extract" class="primary">3D 투어 만들기</button></div>
- <p class="micro">네이버 지도에서 매물 상세창을 연 주소도 사용할 수 있어요. 전용면적이나 사진을 자동으로 불러올 수 없는 경우 아래에서 보완하세요.</p>
+ <h3>Start with a listing</h3>
+ <div class="linkRow"><input id="urlInput" type="url" inputmode="url" aria-label="Listing URL" placeholder="Zigbang or Naver listing URL"><button id="extract" class="primary">Build 3D tour</button></div>
+ <p class="micro">Paste the URL with a listing open on the Naver map. If details are unavailable, add the floor area or photos below.</p>
  <p id="importMsg" role="status" hidden></p>
- <details id="manual"><summary>직접 입력하거나 사진 추가하기</summary>
- <textarea id="copied" rows="2" placeholder="매물 설명을 붙여 넣으면 전용면적과 구조를 찾아요" aria-label="매물 설명"></textarea>
- <div class="formgrid"><label>이름<input id="propName" placeholder="새 공간" maxlength="32"></label>
- <label>구조<select id="structure"><option>오픈형 원룸</option><option>분리형 원룸</option><option>투룸</option><option>3룸</option><option>4룸</option><option>5룸</option></select></label>
- <label>전용면적 ㎡<input id="area" placeholder="예시 21.7" type="number" min="12.5" max="250" step=".01"></label>
- <label>실내 폭 m (선택)<input id="width" type="number" step=".01" placeholder="자동 추정"></label></div>
- <div class="fileLine"><label for="upload">사진 선택</label><span id="attached"></span><input type="file" id="upload" multiple accept="image/jpeg,image/png,image/webp" hidden></div>
- <p class="micro">가장 넓은 실내 사진을 먼저 선택하세요. 면적과 폭에 따라 방 개수와 구조는 달라질 수 있어요. 사진과 배치는 현재 브라우저에 저장돼요.</p>
- <button class="primary" id="createSpace">입력한 정보로 만들기</button>
+ <details id="manual"><summary>Enter details or add photos</summary>
+ <textarea id="copied" rows="2" placeholder="Paste a description to extract area and room type" aria-label="Listing description"></textarea>
+ <div class="formgrid"><label>Name<input id="propName" placeholder="New home" maxlength="32"></label>
+ <label>Layout<select id="structure"><option value="오픈형 원룸">Open studio</option><option value="분리형 원룸">Split studio</option><option value="투룸">2 rooms</option><option value="3룸">3 rooms</option><option value="4룸">4 rooms</option><option value="5룸">5 rooms</option></select></label>
+ <label>Usable area (m²)<input id="area" placeholder="e.g. 21.7" type="number" min="12.5" max="250" step=".01"></label>
+ <label>Width in m (optional)<input id="width" type="number" step=".01" placeholder="Estimate"></label></div>
+ <div class="fileLine"><label for="upload">Add photos</label><span id="attached"></span><input type="file" id="upload" multiple accept="image/jpeg,image/png,image/webp" hidden></div>
+ <p class="micro">Start with your widest interior shot. Area and width affect the layout. Your photos and furniture stay in this browser.</p>
+ <button class="primary" id="createSpace">Build from details</button>
  </details>
 </dialog>
-<dialog id="guide"><div class="dialogHead"><h2 id="guideTitle">HouseSim</h2><button id="closeHelp" data-icon="close" aria-label="닫기"></button></div>
+<dialog id="guide"><div class="dialogHead"><h2 id="guideTitle">HouseSim</h2><button id="closeHelp" data-icon="close" aria-label="Close"></button></div>
 <p id="location" class="muted"></p><div class="facts" id="facts"></div>
-<h3>이렇게 둘러보세요</h3>
-<p><b>실내 투어</b>　바닥이나 공간 이름을 누르면 바로 이동합니다. 드래그해 둘러보고 WASD와 방향키, 휴대폰 이동 스틱으로 걸어보세요. 눈 모양 버튼은 눈높이를 바꿉니다.</p>
-<p><b>입체도</b>　회전과 확대가 가능합니다. 바닥을 누르면 해당 위치로 들어갑니다.</p>
-<p><b>가구 배치</b>　가구를 추가한 뒤 끌어서 옮기세요. 가로와 깊이를 cm로 바꾸거나 90도씩 회전할 수 있습니다. 고정한 가구는 추천할 때도 그대로 둡니다. 배치는 매물별로 이 브라우저에 자동 저장됩니다.</p>
-<p><b>추천 배치</b>　현재 선택한 가구의 크기와 주요 통로를 확인해 서로 다른 안을 최대 3개 제시합니다. 적용하기 전에 비교할 수 있습니다. 문이 회전하는 공간이나 서랍을 끝까지 여는 여유는 실측해 주세요.</p>
-<p><b>실사 비교 (보정된 사진이 있는 공간만)</b>　원본과 3D 화면 사이의 경계선을 밀어 보세요. 카메라 위치를 맞춘 사진에서는 내 가구를 합성하거나 예시 가구 세 개를 볼 수 있어요. 사진 합성은 촬영 당시의 배경과 추정한 깊이를 사용해요. 커튼과 식탁처럼 원본에 찍힌 물건은 움직이지 않습니다.</p><p><b>실제 제품 찾기</b>　이케아 제품명·품번이나 쇼핑몰 링크로 검색하세요. 제조사 외곽 치수와 제품 사진을 확인하고 배치할 수 있어요. 한샘몰 및 지원 쇼핑몰은 공개된 정보만 읽습니다. 이미지에만 적힌 치수는 직접 입력해 주세요. 단색 배경의 정면·오른쪽 사진이나 24MB 이하의 GLB도 사용할 수 있습니다.</p><p><b>채광과 기존 가구</b>　시각과 방향, 맞은편 건물이 가리는 각도를 조절해 직접 햇빛이 드는 곳을 비교하세요. 채광은 맑은 날을 가정한 추정입니다. 가구 조작은 사진에서 확인한 구조를 따릅니다.</p><h3>재구성 기준</h3><p id="method"></p>
-<a id="sourceLink" target="_blank" rel="noreferrer">원본 매물 보기</a>
-<a href="/tour/products/credits.txt" target="_blank" rel="noreferrer">제품 및 3D 모델 출처</a></dialog>
+<h3>How to explore</h3>
+<p><b>Tour</b>　Click the floor or a room name to jump there. Drag to look around. Walk with WASD, arrow keys or the joystick. Use the eye button to change height.</p>
+<p><b>3D plan</b>　Drag to orbit, scroll or pinch to zoom, and tap the floor to step inside.</p>
+<p><b>Furnish</b>　Add and drag furniture. Edit its dimensions in cm or rotate by 90°. Locked items stay in place. Layouts save automatically for each home in this browser.</p>
+<p><b>Auto layout</b>　Compare up to three arrangements based on furniture sizes and walkways. Check door swings and drawer clearance in person.</p>
+<p><b>Photo comparison (matched photos only)</b>　Slide across the photo to compare it with the model. Preview your furniture or three example pieces. Depth is estimated. Objects in the original photo stay in place.</p><p><b>Find real products</b>　Search by IKEA name, item number or a supported store URL. Check exterior dimensions before placement. Enter dimensions manually when they only appear in images. Import front and right photos on a plain background or a self-contained GLB up to 24 MB.</p><p><b>Daylight &amp; fixtures</b>　Adjust time, orientation and obstructions to compare estimated direct sunlight under clear skies. Some fixtures can move where the photos suggest they would.</p><h3>How this model was made</h3><p id="method"></p>
+<a id="sourceLink" target="_blank" rel="noreferrer">View original listing</a>
+<a href="/tour/products/credits.txt" target="_blank" rel="noreferrer">Product and 3D credits</a></dialog>
 </main><script src="/tour/app.mjs" type="module"></script></body></html>

@@ -1,3 +1,4 @@
+import {planImage} from './locale.mjs'
 import {D,naverArticle} from './naver.mjs'
 import {catalog,configure,H,M} from './homes.mjs'
 import {netArea,countRooms} from './measure.mjs'
@@ -91,7 +92,7 @@ export async function bootstrap(){
      const line=document.createElement('div');line.className='propLine'
      const btn=document.createElement('button');btn.className='prop';btn.dataset.current=item.id===home.id
      btn.innerHTML='<span class="propPic"></span><span><b>'+safe(item.name)+'</b><small>'+safe([item.source,item.type,item.area+'㎡'].filter(Boolean).join(' · '))+'</small></span><i>'+(item.id===home.id?'보는 중':'열기')+'</i>'
-     let src=item.id===D?'/tour/d/plan.svg':item.photos[item.cover-1||0]||item.photos[0]||'/favicon.svg'
+     let src=item.id===D?planImage:item.photos[item.cover-1||0]||item.photos[0]||'/favicon.svg'
      if(src){const im=new Image();im.src=picture(src);im.alt='';im.onerror=()=>im.remove();btn.firstElementChild.append(im)}
      btn.onclick=()=>item.id===home.id?modal.close():navigate(item.id)
      line.append(btn)

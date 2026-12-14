@@ -1,3 +1,4 @@
+import {localize} from './locale.mjs'
 import * as T from './three.mjs'
 import {models,canWalk,shape,dist,limit,fitOne,isValid,comparePlans} from './planner.mjs'
 import {safe} from './library.mjs'
@@ -122,7 +123,7 @@ export function editor({home,scene,wake,changed,mode,toast,enter,svg,top,icon}){
    const basket=group==='배치됨'
    const choices=basket?saved:models.filter(p=>group==='전체'||p.group===group)
    const cats=$('cats')
-   for(let el of cats.children)el.classList.toggle('on',el.textContent===group)
+   for(let el of cats.children)el.classList.toggle('on',el.dataset.category===group)
    const items=$('items'),scroll=items.scrollTop;items.replaceChildren()
    if(!choices.length)items.innerHTML='<p class="noitems">가구를 선택해 추가하세요.</p>'
    for(let p of choices){
@@ -223,7 +224,7 @@ export function editor({home,scene,wake,changed,mode,toast,enter,svg,top,icon}){
  function emptyTap(){if(preview===null){chosen=null;sync();panel()}}
  function undo(){if(preview!==null){cancel();return}if(history.length)save(history.pop(),null,false)}
  for(let cat of ['전체','침실','업무','수납','생활','배치됨']){
-   let b=document.createElement('button');b.textContent=cat;b.onclick=()=>{group=cat;listItems();$('items').scrollTo(0,0)};$('cats').append(b)
+   let b=document.createElement('button');b.dataset.category=cat;b.textContent=localize(cat);b.onclick=()=>{group=cat;listItems();$('items').scrollTo(0,0)};$('cats').append(b)
  }
  $('undo').onclick=undo;$('empty').onclick=()=>{save([]);toast('배치를 비웠어요. 실행 취소로 복원할 수 있어요.')}
  $('setup').onclick=()=>add(['single','pc','drawer'].filter(k=>!saved.some(p=>p.kind===k)))
