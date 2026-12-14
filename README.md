@@ -1,7 +1,7 @@
 <a href="https://myh4832.github.io/HouseSim/"><img src="docs/banner.jpg" width="100%" alt="HouseSim — Move in before you sign. Explore the interactive apartment."></a>
 
 <p align="center">
-  <strong><a href="https://myh4832.github.io/HouseSim/">Project site</a> &nbsp; · &nbsp;
+  <strong><a href="https://myh4832.github.io/HouseSim/">Project site ↗</a> &nbsp; · &nbsp;
   <a href="https://myh4832.github.io/HouseSim/tour/view.html?furnished=1">Try it in 3D</a> &nbsp; · &nbsp;
   <a href="https://myh4832.github.io/HouseSim/#demo">Watch 60s</a> &nbsp; · &nbsp;
   <a href="#quick-start">Run locally</a> &nbsp; · &nbsp;
@@ -9,7 +9,7 @@
 </p>
 <p align="center">
   <a href="https://github.com/myh4832/HouseSim/actions/workflows/test.yml"><img alt="Tests" src="https://github.com/myh4832/HouseSim/actions/workflows/test.yml/badge.svg"></a>
-  <a href="https://github.com/myh4832/HouseSim/actions/workflows/pages.yml"><img alt="Project site" src="https://github.com/myh4832/HouseSim/actions/workflows/pages.yml/badge.svg"></a>
+  <a href="https://myh4832.github.io/HouseSim/" title="Open the HouseSim homepage"><img alt="Project site" src="https://github.com/myh4832/HouseSim/actions/workflows/pages.yml/badge.svg"></a>
 </p>
 
 # HouseSim
